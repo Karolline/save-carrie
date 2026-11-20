@@ -1,0 +1,14 @@
+{
+  "name": "save-carrie",
+  "description": "채용공고를 분석해 HTML 리포트로 만들어 주는 Claude Code 플러그인 / Job posting analysis reports for job seekers",
+  "owner": {
+    "name": "<owner>"
+  },
+  "plugins": [
+    {
+      "name": "save-carrie",
+      "source": "./plugins/save-carrie",
+      "description": "채용공고 해부, 회사 동향 조사, (이력서가 있으면) 나와의 핏을 담은 HTML 리포트를 만듭니다."
+    }
+  ]
+}

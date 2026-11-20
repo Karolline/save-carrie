@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!--
+TEMPLATE 사용법 (완성한 목록에는 이 주석을 지운다)
+- `{{s:키}}`는 strings.md의 설정 언어 글, 줄(`<tr>`)은 리포트마다 하나씩 `<tbody>`에 채운다. 구조와 <style>, <script>는 그대로 둔다.
+- 줄 순서: 분석일 최신순, 같은 날이면 파일 이름 순.
+- `<tr>`의 data 값: data-company, data-role, data-fit("high"/"mid"/"low"/""), data-deadline("YYYY-MM-DD" / "rolling" / ""), data-analyzed("YYYY-MM-DD"). 열 정렬과 마감 지난 줄 흐리게 하기는 스크립트가 data 값으로 한다.
+- 보이는 글: 핏은 strings.md의 fit_high 등(없으면 -), 마감일은 날짜 / 상시 / -, 리포트 링크는 `reports/<파일 이름>` 상대 경로.
+- 사용자 글은 HTML 이스케이프한다. 외부 리소스를 넣지 않는다.
+- 리포트가 하나도 없으면 tbody 대신 `<p class="empty">{{s:index_empty}}</p>`.
+-->
+<html lang="{{s:lang_attr}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{s:index_title}}</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1c2430;--muted:#5b6675;--line:#e1e6ec;--accent:#2f5fd0;
+  --ok:#14703a;--ok-bg:#e1f4e8;--partial:#8a5a00;--partial-bg:#fff1d0;--none:#a3262a;--none-bg:#fbe3e3;
+  --font:"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:22px;margin:0 0 16px}
+.sample-banner{background:#fff4c2;border:1px solid #e6cf6a;color:#5c4a00;text-align:center;padding:8px 12px;border-radius:8px;margin-bottom:16px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.wrapcell{white-space:normal}
+th{font-size:13px;color:var(--muted);background:#fafbfc;cursor:pointer;user-select:none}
+th[aria-sort="ascending"]::after{content:" \25B2"}
+th[aria-sort="descending"]::after{content:" \25BC"}
+tbody tr:last-child td{border-bottom:0}
+tr.expired{opacity:.5}
+.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700}
+.badge.high{background:var(--ok-bg);color:var(--ok)}
+.badge.mid{background:var(--partial-bg);color:var(--partial)}
+.badge.low{background:var(--none-bg);color:var(--none)}
+a{color:var(--accent)}
+.empty{padding:24px;color:var(--muted)}
+@media (max-width:640px){.wrap{padding:16px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- TEMPLATE: IF 예시 샘플일 때만 -->
+<div class="sample-banner">{{s:sample_banner}}</div>
+<h1>{{s:index_title}}</h1>
+<div class="card">
+<table id="reports">
+  <thead>
+    <tr>
+      <th data-key="company">{{s:col_company}}</th>
+      <th data-key="role">{{s:col_role}}</th>
+      <th data-key="fit">{{s:col_fit}}</th>
+      <th data-key="deadline">{{s:col_deadline}}</th>
+      <th data-key="analyzed" aria-sort="descending">{{s:col_analyzed}}</th>
+      <th>{{s:col_report}}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- TEMPLATE: REPEAT 리포트마다 한 줄 -->
+    <tr data-company="{{회사}}" data-role="{{직무}}" data-fit="mid" data-deadline="2026-12-31" data-analyzed="2026-11-20">
+      <td class="wrapcell">{{회사}}</td>
+      <td class="wrapcell">{{직무}}</td>
+      <td><span class="badge mid">{{s:fit_mid}}</span></td>
+      <td>{{2026-12-31}}</td>
+      <td>{{2026-11-20}}</td>
+      <td><a href="reports/{{파일 이름.html}}">{{s:open_report}}</a></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>
+<script>
+(function(){
+  var table=document.getElementById("reports");
+  if(!table)return;
+  var body=table.tBodies[0];
+  var fitRank={high:3,mid:2,low:1,"":0};
+  function key(row,k){
+    var v=row.getAttribute("data-"+k)||"";
+    if(k==="fit")return fitRank[v]||0;
+    if(k==="deadline"){return v==="rolling"?"9999-99-99":(v||"")}
+    return v.toLowerCase();
+  }
+  function sortBy(k,dir){
+    var rows=Array.prototype.slice.call(body.rows);
+    rows.sort(function(a,b){
+      var x=key(a,k),y=key(b,k);
+      if(x<y)return -1*dir;
+      if(x>y)return 1*dir;
+      return 0;
+    });
+    rows.forEach(function(r){body.appendChild(r)});
+  }
+  var ths=table.tHead.rows[0].cells;
+  Array.prototype.forEach.call(ths,function(th){
+    var k=th.getAttribute("data-key");
+    if(!k)return;
+    th.addEventListener("click",function(){
+      var dir=th.getAttribute("aria-sort")==="ascending"?-1:1;
+      Array.prototype.forEach.call(ths,function(o){o.removeAttribute("aria-sort")});
+      th.setAttribute("aria-sort",dir===1?"ascending":"descending");
+      sortBy(k,dir);
+    });
+  });
+  /* 마감이 지난 줄은 흐리게 (열 때의 오늘 날짜 기준) */
+  var t=new Date();
+  var today=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);
+  Array.prototype.forEach.call(body.rows,function(r){
+    var d=r.getAttribute("data-deadline")||"";
+    if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<today)r.className+=" expired";
+  });
+})();
+</script>
+</body>
+</html>

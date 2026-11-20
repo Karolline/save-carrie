@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<!--
+TEMPLATE 사용법 (완성한 리포트에는 이 주석과 다른 `TEMPLATE:` 주석을 모두 지운다)
+- 구조와 <style>은 그대로 둔다. `{{s:키}}`는 strings.md의 설정 언어 글로, `{{...}}`는 내용으로 바꾼다.
+- `TEMPLATE: REPEAT` 블록은 항목 수만큼 되풀이한다. `TEMPLATE: IF` 블록은 조건이 아니면 통째로 지운다.
+- 내용이 없는 섹션은 `<section>`째 지운다. 단 회사 동향의 네 관점은 `{{s:no_data}}`로 남긴다.
+- 사용자 글(공고, 이력서 인용, 검색 결과)은 HTML 이스케이프(&amp; &lt; &gt;)한다.
+- 외부 폰트·스크립트·CDN·이미지 URL을 넣지 않는다. 출처 `<a href>`만 된다.
+- 샘플 띠(`sample-banner`)는 examples/ 샘플에만 쓰고 실제 리포트에서는 지운다.
+- 메타데이터 `save-carrie-meta`의 fit은 "high" / "mid" / "low" / null, deadline은 "YYYY-MM-DD" / "rolling" / null.
+-->
+<html lang="{{s:lang_attr}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{회사}} - {{직무}}</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#fff; --ink:#1c2430; --muted:#5b6675; --line:#e1e6ec;
+  --accent:#2f5fd0; --accent-soft:#e8eefc;
+  --ok:#14703a; --ok-bg:#e1f4e8; --partial:#8a5a00; --partial-bg:#fff1d0;
+  --none:#a3262a; --none-bg:#fbe3e3; --check:#444f5e; --check-bg:#e8ebf0;
+  --font:"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.65}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 56px}
+a{color:var(--accent)}
+.sample-banner{background:#fff4c2;border:1px solid #e6cf6a;color:#5c4a00;text-align:center;padding:8px 12px;border-radius:8px;margin-bottom:16px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:18px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.card h3{margin:16px 0 6px;font-size:15px;color:var(--accent)}
+.head{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.head h1{margin:0 0 4px;font-size:24px;line-height:1.3}
+.head .sub{color:var(--muted);font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:0;list-style:none;color:var(--muted);font-size:14px}
+.meta b{color:var(--ink);font-weight:600}
+.conclusion{margin-top:14px;padding:12px 14px;background:var(--accent-soft);border-radius:8px;font-weight:600}
+.fit-badge{min-width:96px;text-align:center;border-radius:12px;padding:10px 16px;font-weight:700}
+.fit-badge small{display:block;font-weight:500;font-size:12px;opacity:.85}
+.fit-badge .big{font-size:26px;line-height:1.2}
+.fit-high{background:var(--ok-bg);color:var(--ok)}
+.fit-mid{background:var(--partial-bg);color:var(--partial)}
+.fit-low{background:var(--none-bg);color:var(--none)}
+.chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:1px}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.partial{background:var(--partial-bg);color:var(--partial)}
+.chip.none,.chip.mismatch{background:var(--none-bg);color:var(--none)}
+.chip.check{background:var(--check-bg);color:var(--check)}
+.chip::before{margin-right:4px}
+.chip.ok::before{content:"\2713"}
+.chip.partial::before{content:"\25D0"}
+.chip.none::before,.chip.mismatch::before{content:"\2715"}
+.chip.check::before{content:"?"}
+.item{padding:10px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item .text{font-weight:600}
+.item .why{margin:4px 0 0;color:var(--muted);font-size:14px}
+.quote{margin:4px 0 0;padding:4px 10px;border-left:3px solid var(--line);color:var(--muted);font-size:14px}
+.inferred{color:var(--muted);font-style:italic}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border-radius:8px;padding:10px 14px}
+.box.good{background:var(--ok-bg)}
+.box.warn{background:var(--partial-bg)}
+.box h3{margin-top:0;color:inherit}
+ul,ol{margin:6px 0;padding-left:22px}
+li{margin:3px 0}
+.src{font-size:13px;color:var(--muted)}
+.stale{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;background:var(--partial-bg);color:var(--partial);font-size:12px;font-weight:700}
+.nodata{color:var(--muted)}
+details{margin-top:4px}
+summary{cursor:pointer;font-weight:600}
+pre.raw{white-space:pre-wrap;word-break:break-word;font-family:var(--font);font-size:14px;background:var(--bg);border-radius:8px;padding:12px 14px;margin:10px 0 0}
+.footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
+@media (max-width:640px){.two{grid-template-columns:1fr}.head{flex-direction:column}.card{padding:16px}}
+@media print{
+  body{background:#fff;font-size:12px}
+  .wrap{max-width:none;padding:0}
+  .card{break-inside:avoid;border-color:#bbb;box-shadow:none}
+  summary{display:none}
+  a{color:inherit}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- TEMPLATE: IF 예시 샘플일 때만 -->
+<div class="sample-banner">{{s:sample_banner}}</div>
+
+<!-- 1. 머리 -->
+<header class="card head-card">
+  <div class="head">
+    <div>
+      <h1>{{회사}}</h1>
+      <div class="sub">{{직무}}</div>
+    </div>
+    <!-- TEMPLATE: IF 이력서가 있을 때만. 등급 클래스: fit-high / fit-mid / fit-low, 글자는 s:fit_high / s:fit_mid / s:fit_low -->
+    <div class="fit-badge fit-mid"><small>{{s:fit_label}}</small><span class="big">{{s:fit_mid}}</span></div>
+  </div>
+  <ul class="meta">
+    <!-- TEMPLATE: IF 팀이 있을 때만 --><li><b>{{s:team}}</b> {{팀}}</li>
+    <!-- TEMPLATE: IF 마감일이 있을 때만. 상시면 {{s:deadline_open}} --><li><b>{{s:deadline}}</b> {{마감일}}</li>
+    <li><b>{{s:analyzed_on}}</b> {{YYYY-MM-DD}}</li>
+    <!-- TEMPLATE: IF 공고 링크가 있을 때만 --><li><b>{{s:posting_link}}</b> <a href="{{URL}}">{{URL}}</a></li>
+  </ul>
+  <div class="conclusion">{{한 줄 결론}}</div>
+</header>
+
+<!-- 2. 지원 조건 (TEMPLATE: IF 이력서가 있을 때만) -->
+<section class="card" id="sec-conditions">
+  <h2>{{s:h_conditions}}</h2>
+  <!-- TEMPLATE: REPEAT 조건마다. chip 클래스: ok(충족) / check(확인 필요) / mismatch(안 맞음), 글자는 s:st_ok / s:st_check / s:st_mismatch -->
+  <div class="item">
+    <div><span class="chip ok">{{s:st_ok}}</span> <span class="text">{{공고의 조건}}</span></div>
+    <p class="why">{{내 상황 한 줄}}</p>
+  </div>
+</section>
+
+<!-- 3. 요구사항 -->
+<section class="card" id="sec-requirements">
+  <h2>{{s:h_requirements}}</h2>
+  <!-- TEMPLATE: REPEAT 그룹마다(주요업무 s:h_duties, 자격요건 s:h_qualifications, 우대사항 s:h_preferred). 항목이 없는 그룹은 지운다 -->
+  <h3>{{s:h_duties}}</h3>
+  <!-- TEMPLATE: REPEAT 항목마다. 이력서가 있으면 chip(ok 충족 / partial 부분 / none 없음)과 인용. 없으면 chip과 quote 없이 why에 쉬운 말 풀이 한 줄 -->
+  <div class="item">
+    <div><span class="chip partial">{{s:st_partial}}</span> <span class="text">{{공고 문장 그대로}}</span></div>
+    <p class="quote">{{이력서 인용}}</p>
+    <p class="why">{{무엇이 닿고 무엇이 비는지 / 이력서가 없으면 이 항목이 실제로 뜻하는 것}}</p>
+  </div>
+</section>
+
+<!-- 4. 핏 평가 (TEMPLATE: IF 이력서가 있을 때만) -->
+<section class="card" id="sec-fit">
+  <h2>{{s:h_fit}}</h2>
+  <p><b>{{s:basis}}:</b> {{자격요건 5개 중 3개 충족, 2개 부분}}</p>
+  <h3>{{s:gaps}}</h3>
+  <ul><li>{{비는 곳}}</li></ul>
+</section>
+
+<!-- 5. 일하는 환경 신호 -->
+<section class="card" id="sec-signals">
+  <h2>{{s:h_signals}}</h2>
+  <div class="two">
+    <div class="box good">
+      <h3>{{s:h_good_signals}}</h3>
+      <ul><li>{{신호}} <div class="quote">{{공고 문구 인용}}</div></li></ul>
+    </div>
+    <div class="box warn">
+      <h3>{{s:h_warn_signals}}</h3>
+      <ul><li>{{신호}} <div class="quote">{{공고 문구 인용}}</div></li></ul>
+    </div>
+  </div>
+  <h3>{{s:h_between_lines}}</h3>
+  <p class="inferred">{{s:inferred}} {{실제 주 업무는 ...일 것}}</p>
+  <div class="quote">{{근거 문구}}</div>
+</section>
+
+<!-- 6. 회사 동향 -->
+<section class="card" id="sec-company">
+  <h2>{{s:h_company}} <span class="src">({{s:researched_on}} {{YYYY-MM-DD}})</span></h2>
+  <h3>{{s:h_company_basics}}</h3>
+  <!-- TEMPLATE: 아는 칸만 <li>로. 업종, 설립 연도, 규모, 상장 여부, 사업 부문과 부문별 주요 사업, 지원 직무가 속한 부문, 모회사·계열. 못 찾으면 <p class="nodata">{{s:no_data}}</p> -->
+  <ul>
+    <li>{{업종: ...}} <span class="src"><a href="{{URL}}">{{출처 이름 YYYY-MM-DD}}</a></span></li>
+  </ul>
+  <!-- TEMPLATE: 네 관점마다 같은 모양. 출처 링크는 <a href="URL">이름 YYYY-MM-DD</a>. 오래된 자료(조사일보다 1년 넘게)에는 <span class="stale">{{s:stale}}</span>. 해석은 <span class="inferred">{{s:inferred}}</span> -->
+  <h3>{{s:h_company_spend}}</h3>
+  <ul>
+    <li>{{사실}} <span class="src"><a href="{{URL}}">{{출처 이름 YYYY-MM-DD}}</a></span></li>
+  </ul>
+  <h3>{{s:h_company_competitors}}</h3>
+  <p class="nodata">{{s:no_data}}</p>
+  <h3>{{s:h_company_users}}</h3>
+  <p class="nodata">{{s:no_data}}</p>
+  <h3>{{s:h_company_direction}}</h3>
+  <ul>
+    <li>{{공고 문구 인용}} <span class="inferred">{{s:inferred}} {{해석}}</span></li>
+  </ul>
+</section>
+
+<!-- 7. 어필 포인트 (이력서가 없으면 제목을 {{s:h_appeal_noresume}}로, 근거 줄 없이 어떤 종류의 경험을 내세우면 좋은지만) -->
+<section class="card" id="sec-appeal">
+  <h2>{{s:h_appeal}}</h2>
+  <!-- TEMPLATE: REPEAT 2~4개 -->
+  <div class="item">
+    <p><b>{{s:situation}}</b> {{회사 상황}}</p>
+    <p><b>{{s:contribution}}</b> {{내가 기여할 것}}</p>
+    <p class="quote"><b>{{s:evidence}}</b> {{이력서 인용}}</p>
+  </div>
+</section>
+
+<!-- 8. 예상 면접 질문 -->
+<section class="card" id="sec-questions">
+  <h2>{{s:h_questions}}</h2>
+  <!-- TEMPLATE: REPEAT -->
+  <div class="item">
+    <div class="text">{{질문}}</div>
+    <p class="why"><b>{{s:answer_hint}}:</b> {{답의 방향}}</p>
+  </div>
+</section>
+
+<!-- 9. 면접 역질문 -->
+<section class="card" id="sec-ask">
+  <h2>{{s:h_ask}}</h2>
+  <ol><li>{{질문}}</li></ol>
+</section>
+
+<!-- 10. 확인 필요 -->
+<section class="card" id="sec-confirm">
+  <h2>{{s:h_confirm}}</h2>
+  <ul><li>{{확인할 것}}</li></ul>
+</section>
+
+<!-- 11. 공고 원문 (받은 그대로, 이스케이프만) -->
+<section class="card" id="sec-raw">
+  <details>
+    <summary>{{s:h_raw}}</summary>
+    <pre class="raw">{{공고 원문}}</pre>
+  </details>
+</section>
+
+<!-- 12. 바닥글 -->
+<footer class="footer">
+  {{s:footer_text}}<br>
+  <a href="https://github.com/&lt;owner&gt;/save-carrie">{{s:footer_repo}}</a>
+</footer>
+
+</div>
+
+<script type="application/json" id="save-carrie-meta">{"company":"{{회사}}","role":"{{직무}}","fit":null,"deadline":null,"analyzedDate":"{{YYYY-MM-DD}}","file":"{{파일 이름.html}}","language":"{{ko 또는 en}}"}</script>
+<script>
+/* 인쇄할 때 접어 둔 칸을 펼친다 */
+window.addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})});
+</script>
+</body>
+</html>
