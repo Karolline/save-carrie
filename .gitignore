@@ -1,6 +1,6 @@
 .claude/worktrees/
 # 개발 중 직접 돌려 본 리포트·설정
-save-carrie/
+/save-carrie/
 .claude/settings.local.json
 .DS_Store
 Thumbs.db

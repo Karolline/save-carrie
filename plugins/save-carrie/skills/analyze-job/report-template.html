@@ -4,7 +4,7 @@ TEMPLATE 사용법 (완성한 리포트에는 이 주석과 다른 `TEMPLATE:` �
 - 구조와 <style>은 그대로 둔다. `{{s:키}}`는 strings.md의 설정 언어 글로, `{{...}}`는 내용으로 바꾼다.
 - `TEMPLATE: REPEAT` 블록은 항목 수만큼 되풀이한다. `TEMPLATE: IF` 블록은 조건이 아니면 통째로 지운다.
 - 내용이 없는 섹션은 `<section>`째 지운다. 단 회사 동향의 네 관점은 `{{s:no_data}}`로 남긴다.
-- 사용자 글(공고, 이력서 인용, 검색 결과)은 HTML 이스케이프(&amp; &lt; &gt;)한다.
+- 사용자 글(공고, 이력서 인용, 검색 결과)은 HTML 이스케이프(&amp; &lt; &gt; &quot;)한다. 단 메타 JSON은 이스케이프하지 않고 JSON 규칙(`<`는 \u003c)을 따른다.
 - 외부 폰트·스크립트·CDN·이미지 URL을 넣지 않는다. 출처 `<a href>`만 된다.
 - 샘플 띠(`sample-banner`)는 examples/ 샘플에만 쓰고 실제 리포트에서는 지운다.
 - 메타데이터 `save-carrie-meta`의 fit은 "high" / "mid" / "low" / null, deadline은 "YYYY-MM-DD" / "rolling" / null.

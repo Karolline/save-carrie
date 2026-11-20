@@ -5,7 +5,7 @@ TEMPLATE 사용법 (완성한 목록에는 이 주석을 지운다)
 - 줄 순서: 분석일 최신순, 같은 날이면 파일 이름 순.
 - `<tr>`의 data 값: data-company, data-role, data-fit("high"/"mid"/"low"/""), data-deadline("YYYY-MM-DD" / "rolling" / ""), data-analyzed("YYYY-MM-DD"). 열 정렬과 마감 지난 줄 흐리게 하기는 스크립트가 data 값으로 한다.
 - 보이는 글: 핏은 strings.md의 fit_high 등(없으면 -), 마감일은 날짜 / 상시 / -, 리포트 링크는 `reports/<파일 이름>` 상대 경로.
-- 사용자 글은 HTML 이스케이프한다. 외부 리소스를 넣지 않는다.
+- 사용자 글은 HTML 이스케이프한다 (& < > " 를 &amp; &lt; &gt; &quot;로. 속성값에 들어가므로 "도 꼭). 외부 리소스를 넣지 않는다.
 - 리포트가 하나도 없으면 tbody 대신 `<p class="empty">{{s:index_empty}}</p>`.
 -->
 <html lang="{{s:lang_attr}}">
@@ -87,6 +87,11 @@ a{color:var(--accent)}
     var rows=Array.prototype.slice.call(body.rows);
     rows.sort(function(a,b){
       var x=key(a,k),y=key(b,k);
+      if(k==="deadline"){
+        /* 마감일 없음과 상시는 정렬 방향과 관계없이 맨 뒤 */
+        var ta=(x===""||x==="9999-99-99"),tb=(y===""||y==="9999-99-99");
+        if(ta||tb){if(ta&&tb)return x<y?-1:(x>y?1:0);return ta?1:-1}
+      }
       if(x<y)return -1*dir;
       if(x>y)return 1*dir;
       return 0;

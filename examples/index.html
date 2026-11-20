@@ -83,6 +83,11 @@ a{color:var(--accent)}
     var rows=Array.prototype.slice.call(body.rows);
     rows.sort(function(a,b){
       var x=key(a,k),y=key(b,k);
+      if(k==="deadline"){
+        /* 마감일 없음과 상시는 정렬 방향과 관계없이 맨 뒤 */
+        var ta=(x===""||x==="9999-99-99"),tb=(y===""||y==="9999-99-99");
+        if(ta||tb){if(ta&&tb)return x<y?-1:(x>y?1:0);return ta?1:-1}
+      }
       if(x<y)return -1*dir;
       if(x>y)return 1*dir;
       return 0;
