@@ -76,7 +76,7 @@ description: 채용공고(붙여 넣은 글, 캡처 이미지·PDF, URL)를 분�
 
 1. `save-carrie/reports/YYYY-MM-DD-<회사>-<직무>.html` (작업 폴더 기준, 폴더가 없으면 만든다). 파일 이름에 쓸 수 없는 글자(`\ / : * ? " < > |` 등)는 빼거나 `-`로 바꾼다. 같은 이름이 있으면 `-2`, `-3`을 붙인다 (덮어쓰지 않는다).
 2. `report-template.html`을 읽고, 그 구조와 CSS를 그대로 두고 내용만 채운다. 디자인을 새로 짓지 않는다. 외부 폰트·스크립트·CDN·이미지 URL을 쓰지 않는다 (HTML 파일 하나로 완결). 출처 링크(`<a href>`)는 된다. 모든 글은 HTML 이스케이프한다 (`<`, `>`, `&`).
-3. 메타데이터 `<script type="application/json" id="save-carrie-meta">`를 채운다: `company`, `role`, `fit`(`"high"`/`"mid"`/`"low"`, 이력서가 없으면 `null`), `deadline`(`"YYYY-MM-DD"`, 상시면 `"rolling"`, 없으면 `null`), `analyzedDate`, `file`(파일 이름, 폴더 없이), `language`(`"ko"`/`"en"`). 올바른 JSON이어야 하고 `<`는 `003c`로 쓴다. 완성한 리포트에서 템플릿의 `TEMPLATE` 주석과 안 쓴 `{{...}}` 자리가 남지 않았는지 확인한다.
+3. 메타데이터 `<script type="application/json" id="save-carrie-meta">`를 채운다: `company`, `role`, `fit`(`"high"`/`"mid"`/`"low"`, 이력서가 없으면 `null`), `deadline`(`"YYYY-MM-DD"`, 상시면 `"rolling"`, 없으면 `null`), `analyzedDate`, `file`(파일 이름, 폴더 없이), `language`(`"ko"`/`"en"`). 올바른 JSON이어야 하고 `<`는 `<`로 쓴다. 완성한 리포트에서 템플릿의 `TEMPLATE` 주석과 안 쓴 `{{...}}` 자리가 남지 않았는지 확인한다.
 4. `save-carrie/index.html`을 다시 만든다 (아래 "모아보기 목록").
 5. 브라우저로 연다: Windows `start "" "<경로>"`, macOS `open "<경로>"`, Linux `xdg-open "<경로>"`. 실패하면 경로만 알린다.
 

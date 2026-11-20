@@ -1,0 +1,61 @@
+[한국어](README.md)
+
+# SaveCarrie
+
+**A Claude Code plugin that turns a job posting into an HTML report: a breakdown of the posting, company research, and (if you share your resume) how well you fit.**
+
+![Report](docs/images/report.png)
+
+![List of reports](docs/images/index.png)
+
+(Above: the [sample report](examples/2026-11-20-ACME-푸드테크-백엔드-개발자.html) and [list](examples/index.html), made for a fictional company. The sample is in Korean.)
+
+## What it does
+
+- Splits the posting into requirements and explains them in plain words. Flags good signs and watch-outs about the work environment.
+- Researches the company on the web: business, where the money is going, competitors, user reactions. **Every fact has a source link.**
+- With your resume, it rates each requirement as met / partial / none, quoting your own resume lines, then gives a fit level (high/medium/low), selling points, and likely interview questions. A resume is optional.
+- The result is **one HTML file** that opens offline and looks the same when emailed. Every analysis is collected on an index page.
+
+It never invents experience or numbers. No evidence means "none"; no source found means "No data found".
+
+## Install (2 minutes)
+
+You need a paid Claude plan and [Claude Code](https://code.claude.com/docs/en/overview) (desktop app or terminal).
+
+Type these two lines in Claude Code, one after the other (replace `<owner>` with this repository's GitHub user name):
+
+```
+/plugin marketplace add <owner>/save-carrie
+/plugin install save-carrie@save-carrie
+```
+
+## Use
+
+Open Claude Code in a folder where you want to keep the reports and say:
+
+```
+Analyze this job posting
+(paste the posting text, attach a screenshot or PDF, or give a URL)
+```
+
+- On first use it asks for the report language (Korean/English) and the path to your resume (PDF, txt, md, image; skippable) once, and saves them in `save-carrie/settings.md`. Say "change save-carrie settings" to redo it.
+- Reports are saved in `save-carrie/reports/` and opened in your browser. The index is `save-carrie/index.html`.
+- Pasted text is the most reliable input. If you give several, the order of trust is pasted text, then image/PDF, then URL. Login-only or JavaScript-heavy job sites may fail as URLs; the plugin then stops and asks for pasted text instead of guessing.
+- Or call it directly: `/save-carrie:analyze-job`.
+
+## Privacy
+
+Reports and settings stay on your PC. The posting and your resume are sent to Claude (Anthropic) for analysis, and the company name is used for web searches.
+
+## FAQ
+
+**No resume?** Works. You get the breakdown, work environment signals, company research and questions to ask. The fit assessment needs a resume.
+
+**Cost?** The plugin is free (MIT). Analysis uses your own Claude usage.
+
+**Word (.docx) resume?** It may not be readable. Save it as PDF.
+
+## Star, contribute, license
+
+A star helps a lot. Issues and PRs welcome (see [AGENTS.md](AGENTS.md), in Korean). [MIT](LICENSE).
