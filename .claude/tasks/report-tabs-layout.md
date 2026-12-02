@@ -113,3 +113,14 @@
 ## 릴리즈
 
 - 버전 v0.1.0 그대로 (아직 공개 전이라 첫 공개에 새 디자인을 넣는다). 버전을 올리지 않는다: 병합할 때 퍼블리셔가 한다.
+
+## 리뷰 뒤 사용자와 정한 것
+
+리뷰 보고(`.claude/tasks/report-tabs-layout.review.md`, 리뷰한 커밋 7da31cb)의 다음 네 가지를 고친다:
+
+1. `report-template.html`에 `.chip.mismatch`를 되살린다 (`.chip.none`과 같은 배경, 글자색, `::before` ✕). main 템플릿의 정의를 참고한다
+2. `report-template.html` 7줄 메타 JSON 안내를 main의 글로 되돌린다: "JSON 규칙(`<`는 <)을 따른다" (`SKILL.md`와 맞게)
+3. `README.md`, `README.en.md`의 "리포트에 나오는 것" 첫 문장: "항상"은 회사·직무·마감일에만 걸고, 핏 요약 앞에 "(이력서가 있으면)" / "(with a résumé)"을 붙인다
+4. `report-template.html`의 gaps 상자 안내에 "둘 다 없으면 gaps째 지우고, 한쪽만 있으면 그 상자만 두고 `single`"을 더한다
+
+샘플이 바뀌는 고침이 아니면 샘플과 스크린샷은 다시 만들지 않는다. 커밋 끝줄은 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. 앞선 커밋의 끝줄은 다시 쓰지 않는다.
