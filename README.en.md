@@ -8,7 +8,7 @@
 
 ![List of reports](docs/images/index.png)
 
-(Above: the [sample report](examples/2026-11-20-ACME-푸드테크-백엔드-개발자.html) and [list](examples/index.html), made for a fictional company. The sample is in Korean.)
+(Above: the [sample report](https://karolline.github.io/save-carrie/examples/2026-11-20-ACME-%ED%91%B8%EB%93%9C%ED%85%8C%ED%81%AC-%EB%B0%B1%EC%97%94%EB%93%9C-%EA%B0%9C%EB%B0%9C%EC%9E%90.html) and [list](https://karolline.github.io/save-carrie/examples/), made for a fictional company. Open them to click through the tabs and sort the list in your browser. The sample is in Korean.)
 
 ## What it does
 

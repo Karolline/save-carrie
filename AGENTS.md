@@ -11,6 +11,7 @@ SaveCarrie(저장소 `save-carrie`): 취업 준비생이 채용공고를 주면 
 - `plugins/save-carrie/`: **사용자에게 설치되는 것은 이 폴더뿐이다.** `.claude-plugin/plugin.json`(이름, 버전, 설명)과 `skills/analyze-job/`(`SKILL.md` 절차와 절대 규칙, `analysis-rules.md` 분석 기준, `report-template.html`·`index-template.html` 틀, `strings.md` 한/영 화면 글).
 - `.claude-plugin/marketplace.json`: 마켓플레이스. 플러그인 source는 `./plugins/save-carrie`.
 - `examples/`: 가상 회사의 샘플 리포트와 목록. `docs/images/`: README 스크린샷.
+- GitHub Pages(main 맨 위 폴더): `https://karolline.github.io/save-carrie/examples/`에서 샘플을 보여 준다. `.nojekyll`은 Jekyll이 `{{…}}` 자리 표시를 건드리지 않게 끄고, 맨 위 `index.html`은 `examples/`로 넘긴다. README의 샘플 링크가 이 주소를 쓰므로 샘플 파일 이름을 바꾸면 README 링크도 고친다.
 - `README.md`(한국어, 메인), `README.en.md`, `LICENSE`(MIT).
 - `.claude/`, `AGENTS.md`, `CLAUDE.md`: 개발용. `plugins/save-carrie/` 밖에 있어서 설치되지 않는다. 이 개발용 파일을 `plugins/save-carrie/` 안에 두지 않는다.
 

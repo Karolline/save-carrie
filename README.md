@@ -8,7 +8,7 @@
 
 ![모아보기 목록](docs/images/index.png)
 
-(위는 가상의 회사로 만든 [샘플 리포트](examples/2026-11-20-ACME-푸드테크-백엔드-개발자.html)와 [목록](examples/index.html)입니다.)
+(위는 가상의 회사로 만든 [샘플 리포트](https://karolline.github.io/save-carrie/examples/2026-11-20-ACME-%ED%91%B8%EB%93%9C%ED%85%8C%ED%81%AC-%EB%B0%B1%EC%97%94%EB%93%9C-%EA%B0%9C%EB%B0%9C%EC%9E%90.html)와 [목록](https://karolline.github.io/save-carrie/examples/)입니다. 링크를 누르면 브라우저에서 탭을 눌러 보고 목록을 정렬해 볼 수 있어요.)
 
 ## 이런 걸 해 줘요
 
