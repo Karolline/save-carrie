@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACME 푸드테크 - 백엔드 개발자 (주문·결제)</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#fff; --ink:#1c2430; --muted:#5b6675; --line:#e1e6ec;
+  --accent:#2f5fd0; --accent-soft:#e8eefc;
+  --ok:#14703a; --ok-bg:#e1f4e8; --partial:#8a5a00; --partial-bg:#fff1d0;
+  --none:#a3262a; --none-bg:#fbe3e3; --check:#444f5e; --check-bg:#e8ebf0;
+  /* 파스텔 */
+  --pz-ok:#9ed9b8; --pz-partial:#ffd59a; --pz-none:#f7a8b8;
+  --body:#5f6b7a;
+  --font:"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 56px}
+a{color:var(--accent)}
+h2,h3{line-height:1.35}
+.sample-banner{background:#fff4c2;border:1px solid #e6cf6a;color:#5c4a00;text-align:center;padding:6px 12px;border-radius:8px;margin-bottom:14px;font-weight:600;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.card{color:var(--body)}
+.sec{margin-bottom:16px}
+.sec>h2{margin:0 0 14px;font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.sec>h2 .src{font-weight:400}
+
+/* 머리 */
+.top h1{margin:0;font-size:24px;line-height:1.3}
+.top .sub{color:var(--muted);font-size:16px;margin-top:2px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0;padding:0;list-style:none;color:var(--muted);font-size:13.5px}
+.meta b{color:var(--ink);font-weight:600;margin-right:4px}
+
+/* 핏 요약 (맨 위) */
+.fit{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.fit-badge{width:96px;text-align:center;border-radius:14px;padding:10px 8px;font-weight:700}
+.fit-badge small{display:block;font-weight:500;font-size:12px;opacity:.85}
+.fit-badge .big{font-size:30px;line-height:1.15}
+.fit-high{background:var(--ok-bg);color:var(--ok)}
+.fit-mid{background:var(--partial-bg);color:var(--partial)}
+.fit-low{background:var(--none-bg);color:var(--none)}
+.conclusion{font-size:16px;font-weight:600}
+.basis{color:var(--muted);font-size:13.5px;margin-top:4px}
+/* 파이(도넛) 차트: 개수만 넣으면 CSS가 비율을 계산한다 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.stat{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.pie{--a:0;--b:0;--c:0;--t:calc(var(--a) + var(--b) + var(--c));
+  flex:none;width:76px;height:76px;border-radius:50%;position:relative;
+  background:conic-gradient(
+    var(--pz-ok) 0 calc(var(--a) / var(--t) * 100%),
+    var(--pz-partial) 0 calc((var(--a) + var(--b)) / var(--t) * 100%),
+    var(--pz-none) 0 100%)}
+.pie::after{content:"";position:absolute;inset:15px;border-radius:50%;background:var(--card)}
+.pie b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;font-size:14px;color:var(--ink)}
+.stat .label{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.legend{list-style:none;margin:0;padding:0;font-size:13px;color:var(--muted)}
+.legend li{margin:1px 0;display:flex;align-items:center;gap:6px}
+.legend li::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--dot)}
+.legend .ok{--dot:var(--pz-ok)}.legend .partial{--dot:var(--pz-partial)}.legend .none{--dot:var(--pz-none)}
+.gaps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.box{border-radius:10px;padding:10px 14px;font-size:14px}
+.box h3{margin:0 0 4px;font-size:14px}
+.box ul{margin:0;padding-left:18px}
+.box.warn{background:var(--partial-bg)}
+.box.good{background:var(--ok-bg)}
+.box.neutral{background:var(--check-bg)}
+
+/* 탭 (CSS만, 스크립트 없음) */
+.tab-radio{position:absolute;opacity:0;pointer-events:none}
+.tabs{display:flex;gap:4px;margin:20px 0 0;border-bottom:2px solid var(--line);overflow-x:auto}
+.tabs label{padding:10px 16px;cursor:pointer;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tabs label:hover{color:var(--ink)}
+.panel{display:none;padding-top:16px}
+#tab-me:checked ~ .tabs label[for=tab-me],
+#tab-company:checked ~ .tabs label[for=tab-company],
+#tab-interview:checked ~ .tabs label[for=tab-interview],
+#tab-raw:checked ~ .tabs label[for=tab-raw]{color:var(--accent);border-bottom-color:var(--accent)}
+#tab-me:checked ~ .panels #panel-me,
+#tab-company:checked ~ .panels #panel-company,
+#tab-interview:checked ~ .panels #panel-interview,
+#tab-raw:checked ~ .panels #panel-raw{display:block}
+.tab-radio:focus-visible ~ .tabs{outline:2px solid var(--accent);outline-offset:2px}
+.panel-title{display:none}
+
+/* 칩 */
+.chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.chip.ok{background:#d6f1e2;color:#1d6b45}
+.chip.partial{background:#ffe9c7;color:#8a5a00}
+.chip.none{background:#fcdbe2;color:#a3304a}
+.chip.check{background:var(--check-bg);color:var(--check)}
+.chip::before{margin-right:4px}
+.chip.ok::before{content:"\2713"}
+.chip.partial::before{content:"\25D0"}
+.chip.none::before{content:"\2715"}
+.chip.check::before{content:"?"}
+
+/* 지원 조건: 가로 칸 */
+.conds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cond{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.cond .text{font-weight:600;margin:6px 0 2px}
+.cond .why{color:var(--muted);font-size:13.5px;margin:0}
+
+/* 요구사항: 묶음마다 1. 2. 번호 */
+.req-group{counter-reset:req;margin-top:22px}
+.req-group:first-of-type{margin-top:4px}
+.req-group h3{font-size:16.5px;font-weight:700;color:var(--ink);margin:0 0 6px;padding-left:10px;border-left:4px solid var(--accent)}
+.req{counter-increment:req;display:grid;grid-template-columns:28px 1fr 74px;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.req::before{content:counter(req) ".";font-weight:700;color:var(--accent);font-size:15px;text-align:right}
+.req .text{font-weight:600;color:#3a4452}
+.req .ev{color:var(--muted);font-size:13.5px;margin-top:2px}
+.req .ev q{quotes:"\201C" "\201D"}
+.req .judge{text-align:right}
+
+/* 신호 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box li{margin:4px 0}
+.quote{display:block;margin-top:2px;padding-left:8px;border-left:3px solid rgba(0,0,0,.12);color:var(--muted);font-size:13px}
+.inferred{color:var(--muted);font-style:italic}
+.readline{margin-top:12px;font-size:14px}
+
+/* 회사 동향: 카드 격자 */
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+.topic{background:var(--card);color:var(--body);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
+.topic h3{margin:0 0 10px;font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.topic ul{margin:0;padding-left:18px}
+.topic li{margin:4px 0}
+.topic.wide{grid-column:1/-1}
+.topic.empty{border-style:dashed}
+.src{font-size:12.5px;color:var(--muted)}
+.nodata{color:var(--muted);margin:0}
+
+/* 면접 준비 */
+.appeal{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.appeal .situ{color:var(--muted);font-size:13px;font-weight:600}
+.appeal .give{font-weight:600;margin:4px 0}
+.qa{border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.qa summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;display:flex;gap:10px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"Q";color:var(--accent);font-weight:800}
+.qa[open] summary{border-bottom:1px solid var(--line)}
+.qa .ans{padding:10px 14px 12px 38px;font-size:14px;color:var(--ink)}
+.qa .ans b{color:var(--muted);font-weight:600}
+ol.ask{margin:0;padding-left:20px}
+ol.ask li{margin:6px 0}
+
+pre.raw{white-space:pre-wrap;word-break:break-word;font-family:var(--font);font-size:14px;margin:0}
+.footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
+
+@media (max-width:720px){
+  .stats,.conds,.two,.gaps{grid-template-columns:1fr}
+  .fit{grid-template-columns:1fr}
+  .card{padding:16px}
+  .tabs label{padding:10px 12px}
+}
+@media print{
+  body{background:#fff;font-size:12px}
+  .wrap{max-width:none;padding:0}
+  .tabs{display:none}
+  .panel{display:block!important;padding-top:8px}
+  .panel-title{display:block;font-size:18px;margin:18px 0 8px;border-bottom:2px solid #999}
+  .card,.topic,.appeal,.qa,.cond{break-inside:avoid}
+  details>*{display:block}
+  a{color:inherit}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sample-banner">예시 데이터: 가상의 회사와 공고입니다</div>
+
+<header class="card sec top">
+  <h1>ACME 푸드테크</h1>
+  <div class="sub">백엔드 개발자 (주문·결제)</div>
+  <ul class="meta">
+    <li><b>팀</b>커머스플랫폼팀</li>
+    <li><b>마감일</b>2026-12-31</li>
+    <li><b>분석일</b>2026-11-20</li>
+    <li><b>공고</b><a href="https://example.com/jobs/acme-backend">example.com/jobs/acme-backend</a></li>
+  </ul>
+
+  <div class="fit">
+    <div class="fit-badge fit-mid"><small>나와의 핏</small><span class="big">중</span></div>
+    <div>
+      <div class="conclusion">주문·결제 백엔드 경험은 직접 근거가 있고 Kafka와 대용량 트래픽 운영은 부분 근거라, 지원해 볼 만하지만 갭 두 곳은 면접 준비가 필요합니다.</div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="pie" style="--a:1;--b:1;--c:0"><b>1/2</b></div>
+      <div><div class="label">주요업무</div>
+        <ul class="legend"><li class="ok">충족 1</li><li class="partial">부분 1</li></ul></div>
+    </div>
+    <div class="stat">
+      <div class="pie" style="--a:2;--b:1;--c:1"><b>2/4</b></div>
+      <div><div class="label">자격요건</div>
+        <ul class="legend"><li class="ok">충족 2</li><li class="partial">부분 1</li><li class="none">없음 1</li></ul></div>
+    </div>
+    <div class="stat">
+      <div class="pie" style="--a:1;--b:0;--c:1"><b>1/2</b></div>
+      <div><div class="label">우대사항</div>
+        <ul class="legend"><li class="ok">충족 1</li><li class="none">없음 1</li></ul></div>
+    </div>
+  </div>
+
+  <div class="gaps">
+    <div class="box warn">
+      <h3>비는 곳</h3>
+      <ul>
+        <li>Kafka 운영 경험 (주요업무의 이벤트 동기화와 이어짐)</li>
+        <li>AWS 인프라 운영 경험</li>
+        <li>대규모 트래픽 장애 대응 경험</li>
+      </ul>
+    </div>
+    <div class="box neutral">
+      <h3>확인 필요</h3>
+      <ul>
+        <li>연봉과 근무 형태 (공고에 "면접 후 협의")</li>
+        <li>입사 가능 시기 (2027년 1월 초 합류 희망)</li>
+        <li>온콜(야간·주말 대응) 여부</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<input class="tab-radio" type="radio" name="tab" id="tab-me" checked>
+<input class="tab-radio" type="radio" name="tab" id="tab-company">
+<input class="tab-radio" type="radio" name="tab" id="tab-interview">
+<input class="tab-radio" type="radio" name="tab" id="tab-raw">
+<nav class="tabs">
+  <label for="tab-me">핏 평가</label>
+  <label for="tab-company">회사 동향</label>
+  <label for="tab-interview">면접 준비</label>
+  <label for="tab-raw">공고 원문</label>
+</nav>
+
+<div class="panels">
+
+<!-- 탭 1: 핏 평가 -->
+<div class="panel" id="panel-me">
+  <h2 class="panel-title">핏 평가</h2>
+
+  <section class="card sec">
+    <h2>지원 조건</h2>
+    <div class="conds">
+      <div class="cond"><span class="chip ok">충족</span><div class="text">경력 3년 이상</div><p class="why">"백엔드 개발자 3년 4개월(2023.03~2026.07)"</p></div>
+      <div class="cond"><span class="chip ok">충족</span><div class="text">근무지: 서울 성수동</div><p class="why">거주지 "서울 성동구"</p></div>
+      <div class="cond"><span class="chip check">확인 필요</span><div class="text">입사 시기: 2027년 1월 초</div><p class="why">이력서로는 알 수 없습니다.</p></div>
+    </div>
+  </section>
+
+  <section class="card sec">
+    <h2>요구사항</h2>
+    <div class="req-group">
+      <h3>주요업무</h3>
+      <div class="req"><div><div class="text">주문·결제 도메인 API 설계 및 개발</div><div class="ev"><q>쇼핑몰 주문·결제 API 설계·개발, PG 3사 연동</q> (경력 1)</div></div><div class="judge"><span class="chip ok">충족</span></div></div>
+      <div class="req"><div><div class="text">이벤트 기반 아키텍처로 서비스 간 데이터 동기화</div><div class="ev"><q>RabbitMQ로 주문 상태 변경 이벤트 발행·구독</q> (경력 1). 공고가 말하는 Kafka 운영 경험은 없습니다.</div></div><div class="judge"><span class="chip partial">부분</span></div></div>
+    </div>
+    <div class="req-group">
+      <h3>자격요건</h3>
+      <div class="req"><div><div class="text">Java 또는 Kotlin, Spring Boot 실무 경험</div><div class="ev"><q>Java 17, Spring Boot 기반 주문 서비스 개발 2년</q> (기술 스택)</div></div><div class="judge"><span class="chip ok">충족</span></div></div>
+      <div class="req"><div><div class="text">RDBMS 설계와 쿼리 튜닝 경험</div><div class="ev"><q>주문 목록 쿼리 인덱스 재설계로 응답시간 1.8초에서 0.4초로 단축</q> (경력 1)</div></div><div class="judge"><span class="chip ok">충족</span></div></div>
+      <div class="req"><div><div class="text">대용량 트래픽 환경에서의 서비스 운영 경험</div><div class="ev"><q>프로모션 기간 동시 접속 3,000명 대응 부하 테스트</q> (경력 1). 실제 운영 장애 대응 경험은 없습니다.</div></div><div class="judge"><span class="chip partial">부분</span></div></div>
+      <div class="req"><div><div class="text">AWS 기반 인프라 운영 경험</div><div class="ev">이력서에 클라우드 운영 경험이 적혀 있지 않습니다.</div></div><div class="judge"><span class="chip none">없음</span></div></div>
+    </div>
+    <div class="req-group">
+      <h3>우대사항</h3>
+      <div class="req"><div><div class="text">Kafka 운영 경험</div><div class="ev">이력서에 근거가 없습니다.</div></div><div class="judge"><span class="chip none">없음</span></div></div>
+      <div class="req"><div><div class="text">결제(PG) 연동 경험</div><div class="ev"><q>PG 3사 연동</q> (경력 1)</div></div><div class="judge"><span class="chip ok">충족</span></div></div>
+    </div>
+  </section>
+
+  <section class="card sec">
+    <h2>일하는 환경 신호</h2>
+    <div class="two">
+      <div class="box good">
+        <h3>좋은 신호</h3>
+        <ul>
+          <li>업무 설명이 구체적입니다.<span class="quote">"주문 생성부터 결제 승인, 정산 데이터 적재까지의 흐름을 설계합니다"</span></li>
+          <li>성장 지원이 적혀 있습니다.<span class="quote">"연 120만 원 도서·교육비, 분기별 기술 공유회"</span></li>
+        </ul>
+      </div>
+      <div class="box warn">
+        <h3>주의할 신호</h3>
+        <ul>
+          <li>업무 범위가 넓습니다.<span class="quote">"백엔드 전반과 필요 시 인프라, 운영 업무 포함"</span></li>
+          <li>처우 정보가 없습니다.<span class="quote">"연봉: 면접 후 협의"</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="readline"><b>공고 행간 읽기</b> <span class="inferred">(추정) 새 기능 개발보다 주문·결제 시스템을 안정적으로 이어 가고 확장하는 일이 주 업무일 가능성이 큽니다. "필요 시 인프라, 운영 업무 포함"은 장애 대응과 배포를 직접 맡는다는 뜻으로 읽힙니다.</span></div>
+  </section>
+</div>
+
+<!-- 탭 2: 회사 동향 -->
+<div class="panel" id="panel-company">
+  <h2 class="panel-title">회사 동향</h2>
+  <p class="src" style="margin:0 0 10px">조사일 2026-11-20 · 모든 사실은 출처 링크로 직접 확인하세요.</p>
+  <div class="grid2">
+    <div class="topic wide">
+      <h3>회사 기본 사항</h3>
+      <ul>
+        <li>식자재 유통 플랫폼 (가상) · 설립 2018년 · 직원 약 180명 · 비상장 <span class="src"><a href="https://example.com/acme/about">회사 소개 2026-09-01</a></span></li>
+        <li>사업 부문: 식자재 마켓플레이스, 물류 솔루션(새벽 배송 연동), 핀테크(외상 결제). 지원 직무는 마켓플레이스 부문의 주문·결제로 보입니다 (공고 기준). <span class="src"><a href="https://example.com/news/acme-business">예시경제 2026-06-12</a></span></li>
+      </ul>
+    </div>
+    <div class="topic">
+      <h3>요즘 어디에 돈을 쓰는가</h3>
+      <ul>
+        <li>외상 결제(핀테크) 부문에 신규 투자와 채용을 늘렸습니다. <span class="src"><a href="https://example.com/news/acme-fintech">예시경제 2026-06-12</a></span></li>
+        <li>기술 블로그에 주문 시스템의 이벤트 기반 전환 글이 반복됩니다. <span class="src"><a href="https://example.com/blog/acme-order-events">테크블로그 2026-03-04</a></span></li>
+      </ul>
+    </div>
+    <div class="topic">
+      <h3>회사가 가는 방향</h3>
+      <ul>
+        <li>"외상 결제와 정산 자동화를 위해 결제 도메인 전담 인력을 모십니다" <span class="inferred">(추정) 핀테크 확대로 결제 정합성과 안정성이 이 포지션의 핵심 과제입니다.</span></li>
+      </ul>
+    </div>
+    <div class="topic">
+      <h3>경쟁사 대비</h3>
+      <ul>
+        <li>앞서는 것: 새벽 배송과 연동한 당일 정산</li>
+        <li>밀리는 것: 취급 품목 수 <span class="src"><a href="https://example.com/news/foodtech-compare">예시IT 2026-08-20</a></span></li>
+      </ul>
+    </div>
+    <div class="topic empty">
+      <h3>실제 사용자 반응</h3>
+      <p class="nodata">자료 없음</p>
+    </div>
+  </div>
+</div>
+
+<!-- 탭 3: 면접 준비 -->
+<div class="panel" id="panel-interview">
+  <h2 class="panel-title">면접 준비</h2>
+
+  <section class="card sec">
+    <h2>어필 포인트</h2>
+    <div class="grid2">
+      <div class="appeal">
+        <div class="situ">회사 상황 · 외상 결제 부문이 커지면서 결제 정합성과 정산 정확도가 중요해졌습니다.</div>
+        <div class="give">PG 연동과 주문 상태 관리 경험으로 결제 흐름의 예외 처리를 설계합니다.</div>
+        <span class="quote">"PG 3사 연동", "결제 승인 실패 시 주문 상태 롤백 로직 설계" (경력 1)</span>
+      </div>
+      <div class="appeal">
+        <div class="situ">회사 상황 · 주문 시스템을 이벤트 기반으로 바꾸는 중입니다.</div>
+        <div class="give">RabbitMQ 이벤트 경험으로, 전환 중 겪을 메시지 중복과 순서 문제를 미리 짚습니다.</div>
+        <span class="quote">"RabbitMQ로 주문 상태 변경 이벤트 발행·구독" (경력 1)</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card sec">
+    <h2>예상 면접 질문 <span class="src">(눌러서 답의 방향 보기)</span></h2>
+    <details class="qa"><summary>Kafka를 써 본 적이 있나요? RabbitMQ와 무엇이 다른가요?</summary>
+      <div class="ans"><b>답의 방향</b> 써 본 적이 없다고 먼저 말하고, RabbitMQ 경험에서 메시지 전달 보장과 재처리를 어떻게 다뤘는지로 이어 갑니다. 아는 차이(로그 기반 저장, 컨슈머 그룹)는 공부했다고 말하되 운영 경험은 지어내지 않습니다.</div></details>
+    <details class="qa"><summary>대규모 트래픽에서 결제가 중복 승인되는 상황을 어떻게 막을 건가요?</summary>
+      <div class="ans"><b>답의 방향</b> 멱등키와 주문 상태 전이 검증을 설명합니다. 이력서의 "결제 승인 실패 시 주문 상태 롤백 로직 설계"를 구체적인 사례로 씁니다.</div></details>
+    <details class="qa"><summary>AWS를 직접 다뤄 본 경험이 있나요?</summary>
+      <div class="ans"><b>답의 방향</b> 갭을 인정하고, 배포·모니터링을 해 본 부분을 말한 뒤 입사 후 배우겠다는 계획을 구체적으로 답합니다.</div></details>
+  </section>
+
+  <section class="card sec">
+    <h2>면접 역질문</h2>
+    <ol class="ask">
+      <li>이벤트 기반 전환은 지금 어느 단계이고, 이 포지션이 맡는 범위는 어디까지인가요?</li>
+      <li>"필요 시 인프라, 운영 업무"는 실제로 온콜을 포함하나요? 주당 비중은 어느 정도인가요?</li>
+      <li>입사 후 첫 3개월에 기대하는 결과물이 무엇인가요?</li>
+    </ol>
+  </section>
+</div>
+
+<!-- 탭 4: 공고 원문 -->
+<div class="panel" id="panel-raw">
+  <h2 class="panel-title">공고 원문</h2>
+  <section class="card sec">
+<pre class="raw">[ACME 푸드테크] 백엔드 개발자 (주문·결제) - 커머스플랫폼팀
+
+주요업무
+- 주문·결제 도메인 API 설계 및 개발
+- 이벤트 기반 아키텍처로 서비스 간 데이터 동기화
+- 백엔드 전반과 필요 시 인프라, 운영 업무 포함
+
+자격요건
+- 경력 3년 이상
+- Java 또는 Kotlin, Spring Boot 실무 경험
+- RDBMS 설계와 쿼리 튜닝 경험
+- 대용량 트래픽 환경에서의 서비스 운영 경험
+- AWS 기반 인프라 운영 경험
+
+우대사항
+- Kafka 운영 경험
+- 결제(PG) 연동 경험
+
+근무지: 서울 성수동 / 연봉: 면접 후 협의 / 마감: 2026-12-31
+(가상의 예시 공고입니다)</pre>
+  </section>
+</div>
+
+</div>
+
+<footer class="footer">
+  AI가 만든 분석입니다. 회사 정보는 출처 링크로 직접 확인하세요.<br>
+  <a href="https://github.com/&lt;owner&gt;/save-carrie">save-carrie</a>
+</footer>
+
+</div>
+<script>
+window.addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})});
+</script>
+</body>
+</html>
