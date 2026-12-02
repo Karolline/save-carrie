@@ -23,15 +23,15 @@
 
 필요한 것: Claude 유료 요금제와 [Claude Code](https://code.claude.com/docs/ko/overview) (데스크톱 앱이나 터미널 중 하나).
 
-Claude Code 대화창에 아래 두 줄을 차례로 입력하세요. (`<owner>`는 이 저장소의 GitHub 사용자 이름으로 바꿉니다.)
+Claude Code 대화창에 아래 두 줄을 차례로 입력하세요.
 
 ```
-/plugin marketplace add <owner>/save-carrie
+/plugin marketplace add Karolline/save-carrie
 /plugin install save-carrie@save-carrie
 ```
 
 - 데스크톱 앱: Code 탭에서 폴더를 연 뒤 위 두 줄을 입력해요.
-- 터미널: `claude`를 실행한 뒤 입력하거나, 터미널에서 바로 `claude plugin marketplace add <owner>/save-carrie` 그리고 `claude plugin install save-carrie@save-carrie`를 실행해도 돼요.
+- 터미널: `claude`를 실행한 뒤 입력하거나, 터미널에서 바로 `claude plugin marketplace add Karolline/save-carrie` 그리고 `claude plugin install save-carrie@save-carrie`를 실행해도 돼요.
 
 ## 쓰는 법
 

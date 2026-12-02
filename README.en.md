@@ -23,10 +23,10 @@ It never invents experience or numbers. No evidence means "none"; no source foun
 
 You need a paid Claude plan and [Claude Code](https://code.claude.com/docs/en/overview) (desktop app or terminal).
 
-Type these two lines in Claude Code, one after the other (replace `<owner>` with this repository's GitHub user name):
+Type these two lines in Claude Code, one after the other:
 
 ```
-/plugin marketplace add <owner>/save-carrie
+/plugin marketplace add Karolline/save-carrie
 /plugin install save-carrie@save-carrie
 ```
 

@@ -4,10 +4,11 @@
   "version": "0.1.0",
   "description": "채용공고를 주면 공고 해부, 회사 동향, (이력서가 있으면) 나와의 핏을 담은 HTML 리포트를 만들어 줍니다. Analyze a job posting into an HTML report.",
   "author": {
-    "name": "<owner>"
+    "name": "Kim Hyejin",
+    "url": "https://github.com/Karolline"
   },
-  "homepage": "https://github.com/<owner>/save-carrie",
-  "repository": "https://github.com/<owner>/save-carrie",
+  "homepage": "https://github.com/Karolline/save-carrie",
+  "repository": "https://github.com/Karolline/save-carrie",
   "license": "MIT",
   "keywords": ["job", "career", "resume", "채용공고", "취업"]
 }

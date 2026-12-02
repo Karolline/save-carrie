@@ -2,7 +2,8 @@
   "name": "save-carrie",
   "description": "채용공고를 분석해 HTML 리포트로 만들어 주는 Claude Code 플러그인 / Job posting analysis reports for job seekers",
   "owner": {
-    "name": "<owner>"
+    "name": "Kim Hyejin",
+    "url": "https://github.com/Karolline"
   },
   "plugins": [
     {
