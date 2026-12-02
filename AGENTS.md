@@ -29,8 +29,8 @@ SaveCarrie(저장소 `save-carrie`): 취업 준비생이 채용공고를 주면 
 2. 로컬 설치: `claude plugin marketplace add <저장소 경로>` 뒤 `claude plugin install save-carrie@save-carrie`, `claude plugin details save-carrie`에 스킬 `analyze-job`이 보인다. 고친 뒤에는 `/reload-plugins`나 새 세션. 설치 없이 보려면 `claude --plugin-dir plugins/save-carrie`.
 3. 빈 임시 폴더에서 Claude Code를 열고 가상 공고로 다음을 본다:
    1. 첫 실행에서 언어·이력서를 묻고 `save-carrie/settings.md`를 쓴다.
-   2. 이력서 있음 + 붙여 넣은 공고: 리포트 1~12 순서, 근거마다 이력서 인용, 회사 동향 사실마다 출처.
-   3. 이력서 없음: 지원 조건·요구사항 판정·핏 평가가 없고 "이런 경험이 있다면 강조하세요"가 나온다.
+   2. 이력서 있음 + 붙여 넣은 공고: 맨 위 핏 요약(배지·결론·도넛 3개·비는 곳·확인 필요)과 탭 4개, 차트 개수와 판정 칩 수가 같고, 근거마다 이력서 인용, 회사 동향 사실마다 출처.
+   3. 이력서 없음: 지원 조건·요구사항 판정·핏 요약(배지·차트·비는 곳)이 없고 "이런 경험이 있다면 강조하세요"가 나온다.
    4. 영어 설정: 리포트와 목록이 영어.
    5. 실패하는 URL: 지어내지 않고 붙여넣기·캡처를 부탁한다.
    6. 리포트 둘 이상: `index.html`에 모두 나오고 분석일 최신순, 열 머리를 누르면 정렬.

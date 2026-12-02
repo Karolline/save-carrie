@@ -44,6 +44,17 @@ Analyze this job posting
 - Pasted text is the most reliable input. If you give several, the order of trust is pasted text, then image/PDF, then URL. Login-only or JavaScript-heavy job sites may fail as URLs; the plugin then stops and asks for pasted text instead of guessing.
 - Or call it directly: `/save-carrie:analyze-job`.
 
+## What's in the report
+
+The top always shows the company, role, deadline and a **fit summary**: a fit badge (high/medium/low), a one-line conclusion, donut charts of met / partial / none counts for responsibilities, required and preferred qualifications, a "Gaps" box and a "To confirm" box. Below it are four tabs.
+
+- **Fit assessment**: eligibility, numbered requirements (posting sentence + resume quote + verdict), work environment signals
+- **Company research**: basics, where the money is going, versus competitors, what users say, where the company is heading (every fact sourced)
+- **Interview prep**: selling points, likely questions (click to see how to answer), questions to ask
+- **Original posting**
+
+Without a resume there is no badge, charts, gaps, eligibility or verdicts, and the first tab is "Posting analysis". Printing opens all four tabs.
+
 ## Privacy
 
 Reports and settings stay on your PC. The posting and your resume are sent to Claude (Anthropic) for analysis, and the company name is used for web searches.
