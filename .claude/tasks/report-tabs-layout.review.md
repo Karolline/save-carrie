@@ -1,3 +1,29 @@
+리뷰한 커밋: f2f87d0
+
+## 리뷰 결과: 합쳐도 됨
+
+(리뷰 뒤 고침 커밋 812dcff, 59f540c, f2f87d0을 다시 리뷰한 결과. 첫 리뷰는 아래 "첫 리뷰" 절에 남긴다.)
+
+### 꼭 고칠 것
+없음.
+
+### 고치면 좋은 것
+- 참고: 812dcff는 7줄을 고쳤다고 했지만 `<`의 백슬래시가 빠진 채 커밋됐고, 59f540c에서 바로잡았다. 지금 결과는 맞으므로 고칠 것은 없다.
+
+### 확인한 것
+- **1. `.chip.mismatch` 복원** (`plugins/save-carrie/skills/analyze-job/report-template.html:103`, `:108`): 선택자를 `.chip.none,.chip.mismatch`로 묶어 `.chip.none`과 같은 배경(#fcdbe2), 글자색(#a3304a), `::before` ✕(`\2715`)를 쓴다. main의 정의와 같은 방식이다. 지원 조건 칩 안내(`report-template.html:268`)와 `strings.md:54`의 `st_mismatch`도 그대로다.
+- **2. 메타 JSON 안내** (`report-template.html:7`): 백슬래시를 포함한 `<`가 글자 그대로 있다. main의 7줄과 글자까지 같고, `SKILL.md:76`과 맞는다.
+- **3. README 첫 문장** (`README.md:52`, `README.en.md:49`): "항상"/"always"는 회사·직무·마감일에만 걸린다. 핏 요약 앞에 "(이력서가 있으면)"/"(with a résumé)"이 붙었다.
+- **4. gaps 안내** (`report-template.html:222`): "둘 다 없으면 gaps째 지우고, 한쪽만 있으면 그 상자만 두고 gaps에 class "single"을 더한다"가 들어갔다. `.gaps.single` CSS(`:128`)가 있다.
+- **새 문제 없음**: 7da31cb 이후 플러그인에서 바뀐 것은 `report-template.html`의 세 곳(7, 103/108, 222줄)뿐이다. 나머지는 README 두 줄과 `.claude/tasks/` 파일이다. `examples/`와 `docs/images/`는 바뀌지 않았다.
+- **앞선 통과 항목 유지**: 템플릿 둘과 `examples/*.html`에서 `<link|<script src|@import|@font-face|url(` grep 결과 없음. `{{s:…}}` 키가 모두 `strings.md`에 있다. `save-carrie-meta` 스크립트 줄은 그대로다.
+- **규칙**: 새 커밋은 작고 메시지는 한국어, 끝줄 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. push, 버전 변경, GitHub 작업 없음.
+- **검증**: `claude plugin validate .`와 `claude plugin validate plugins/save-carrie` 둘 다 `Validation passed`.
+
+---
+
+# 첫 리뷰
+
 리뷰한 커밋: 7da31cb
 
 ## 리뷰 결과: 고친 뒤 합치기
