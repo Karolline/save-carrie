@@ -13,7 +13,7 @@
 | deadline_open | 상시 | Rolling |
 | analyzed_on | 분석일 | Analyzed |
 | posting_link | 공고 링크 | Posting link |
-| fit_label | 핏 | Fit |
+| fit_label | 나와의 핏 | Your fit |
 | fit_high | 상 | High |
 | fit_mid | 중 | Medium |
 | fit_low | 하 | Low |
@@ -22,7 +22,10 @@
 | h_duties | 주요업무 | Responsibilities |
 | h_qualifications | 자격요건 | Required qualifications |
 | h_preferred | 우대사항 | Preferred qualifications |
-| h_fit | 핏 평가 | Fit assessment |
+| tab_fit | 핏 평가 | Fit assessment |
+| tab_posting | 공고 분석 | Posting analysis |
+| tab_interview | 면접 준비 | Interview prep |
+| q_hint | 눌러서 답의 방향 보기 | Click a question to see how to answer |
 | h_signals | 일하는 환경 신호 | Work environment signals |
 | h_good_signals | 좋은 신호 | Good signs |
 | h_warn_signals | 주의할 신호 | Watch-outs |
@@ -52,7 +55,6 @@
 | no_data | 자료 없음 | No data found |
 | stale | 오래된 자료 | Old source |
 | inferred | (추정) | (inferred) |
-| basis | 판정 근거 | Basis |
 | gaps | 비는 곳 | Gaps |
 | footer_text | AI가 만든 분석입니다. 회사 정보는 출처 링크로 직접 확인하세요. | This analysis was made by AI. Check company information through the source links yourself. |
 | footer_repo | save-carrie | save-carrie |
