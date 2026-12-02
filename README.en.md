@@ -46,7 +46,7 @@ Analyze this job posting
 
 ## What's in the report
 
-The top always shows the company, role, deadline and a **fit summary**: a fit badge (high/medium/low), a one-line conclusion, donut charts of met / partial / none counts for responsibilities, required and preferred qualifications, a "Gaps" box and a "To confirm" box. Below it are four tabs.
+The top always shows the company, role and deadline, followed (with a résumé) by a **fit summary**: a fit badge (high/medium/low), a one-line conclusion, donut charts of met / partial / none counts for responsibilities, required and preferred qualifications, a "Gaps" box and a "To confirm" box. Below it are four tabs.
 
 - **Fit assessment**: eligibility, numbered requirements (posting sentence + resume quote + verdict), work environment signals
 - **Company research**: basics, where the money is going, versus competitors, what users say, where the company is heading (every fact sourced)

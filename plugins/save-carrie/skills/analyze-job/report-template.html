@@ -100,12 +100,12 @@ h2,h3{line-height:1.35}
 .chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;white-space:nowrap}
 .chip.ok{background:#d6f1e2;color:#1d6b45}
 .chip.partial{background:#ffe9c7;color:#8a5a00}
-.chip.none{background:#fcdbe2;color:#a3304a}
+.chip.none,.chip.mismatch{background:#fcdbe2;color:#a3304a}
 .chip.check{background:var(--check-bg);color:var(--check)}
 .chip::before{margin-right:4px}
 .chip.ok::before{content:"\2713"}
 .chip.partial::before{content:"\25D0"}
-.chip.none::before{content:"\2715"}
+.chip.none::before,.chip.mismatch::before{content:"\2715"}
 .chip.check::before{content:"?"}
 
 /* 지원 조건: 가로 칸 */
@@ -219,7 +219,7 @@ pre.raw{white-space:pre-wrap;word-break:break-word;font-family:var(--font);font-
     </div>
   </div>
 
-  <!-- 비는 곳(왼쪽)과 확인 필요(오른쪽). 확인할 것이 없으면 확인 필요 상자만 빼고 gaps에 class "single"을 더한다 -->
+  <!-- 비는 곳(왼쪽)과 확인 필요(오른쪽). 둘 다 없으면 gaps째 지우고, 한쪽만 있으면 그 상자만 두고 gaps에 class "single"을 더한다 -->
   <div class="gaps">
     <div class="box warn">
       <h3>{{s:gaps}}</h3>
