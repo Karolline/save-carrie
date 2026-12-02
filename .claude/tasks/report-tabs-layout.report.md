@@ -35,3 +35,21 @@
 - 핏 배지(`fit-high/mid/low`)는 시안대로 기존 색 유지. 파스텔로 바꾼 것은 칩, 차트, 목록 배지.
 - 템플릿 안내 주석의 `--a` 같은 이중 하이픈은 HTML 주석 규칙 때문에 "변수 a"로 풀어 씀.
 - 커밋 끝줄은 `Co-Authored-By: Claude Sonnet 5.5`로 함 (지시 두 곳이 달라 시스템 안내를 따름).
+
+## 리뷰 뒤 고침
+
+### 바꾼 것
+- `report-template.html`: `.chip.mismatch`를 `.chip.none`과 같은 배경·글자색·`::before` ✕로 되살림.
+- `report-template.html` 7줄 메타 JSON 안내를 "JSON 규칙(`<`는 <)을 따른다"로 되돌림 (백슬래시 든 글자 그대로, grep으로 확인).
+- `README.md`, `README.en.md` "리포트에 나오는 것" 첫 문장: "항상"은 회사·직무·마감일에만, 핏 요약 앞에 "(이력서가 있으면)" / "(with a résumé)".
+- `report-template.html` gaps 안내: 둘 다 없으면 gaps째 지우고, 한쪽만 있으면 그 상자만 두고 `single`.
+
+### 커밋
+- 템플릿: mismatch 칩 복원, 메타 JSON 안내 되돌림, gaps 안내 보강 (README 포함)
+- 템플릿: 메타 JSON 안내를 < 글자 그대로 되돌림 (첫 커밋에서 백슬래시가 빠져 다시 고침)
+- 이 보고 추가
+
+### 확인한 것
+- `claude plugin validate .`, `claude plugin validate plugins/save-carrie` 통과.
+- `grep -nE "<link|<script src|@import|url\(" ...` 결과 없음.
+- 샘플은 바뀌지 않아 샘플과 스크린샷은 다시 만들지 않음.
