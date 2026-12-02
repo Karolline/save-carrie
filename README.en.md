@@ -4,7 +4,7 @@
 
 **A Claude Code plugin that turns a job posting into an HTML report: a breakdown of the posting, company research, and (if you share your resume) how well you fit.**
 
-👉 **[Open the sample report](https://karolline.github.io/save-carrie/examples/2026-11-20-ACME-%ED%91%B8%EB%93%9C%ED%85%8C%ED%81%AC-%EB%B0%B1%EC%97%94%EB%93%9C-%EA%B0%9C%EB%B0%9C%EC%9E%90.html)** · [Open the sample list](https://karolline.github.io/save-carrie/examples/): made for a fictional company. Click through the tabs and sort the list in your browser. The sample is in Korean.
+**[See the sample report](https://karolline.github.io/save-carrie/examples/2026-11-20-ACME-%ED%91%B8%EB%93%9C%ED%85%8C%ED%81%AC-%EB%B0%B1%EC%97%94%EB%93%9C-%EA%B0%9C%EB%B0%9C%EC%9E%90.html)** · [See the sample list](https://karolline.github.io/save-carrie/examples/) (fictional company, in Korean)
 
 ![Report](docs/images/report.png)
 
